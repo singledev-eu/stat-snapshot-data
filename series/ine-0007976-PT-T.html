@@ -4,7 +4,13 @@ background:#fff}h1{font-size:1.5rem}h2{font-size:1.15rem;margin-top:2rem}a{color
 table{border-collapse:collapse;width:100%;font-size:.92rem}th,td{padding:.3rem .5rem;border-bottom:1px solid #e3e3e3;
 text-align:left;vertical-align:top}th.n,td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 .muted{color:#666;font-size:.85rem}.banner{background:#fff6e0;border-left:4px solid #fbb315;padding:.5rem .8rem;
-margin:.6rem 0}.noise td{color:#888}.wrap{overflow-x:auto}
+margin:.6rem 0}.noise td{color:#888}.bd{font-size:.78rem;padding:.05rem .45rem;border-radius:.6rem;white-space:nowrap;
+background:#e8e8e8;color:#333}.bd-SIGNIFICANT{background:#b3261e;color:#fff}.bd-ROUTINE_RECENT{background:#d6e6fb;color:#0e3d7e}
+.bd-HISTORICAL_SA{background:#e3dcf5;color:#3f2a77}.flt{font-size:.9rem}.flt label{margin-right:.8rem;white-space:nowrap}
+.f-SIGNIFICANT:not(:checked)~.wrap .SIGNIFICANT,.f-ROUTINE_RECENT:not(:checked)~.wrap .ROUTINE_RECENT,
+.f-HISTORICAL_SA:not(:checked)~.wrap .HISTORICAL_SA,.f-FLAG_ONLY:not(:checked)~.wrap .FLAG_ONLY,
+.f-METHODOLOGY:not(:checked)~.wrap .METHODOLOGY{display:none}
+.wrap{overflow-x:auto}
 svg.chart{width:100%;height:auto;display:block;margin:.5rem 0}.grid{stroke:#e8e8e8;stroke-width:1}
 .ax{fill:#666;font-size:11px}.vl{fill:none;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
 .mk{stroke:#fff;stroke-width:2}.hit{fill:transparent}.hit:hover{fill:rgba(0,0,0,.04)}
@@ -99,4 +105,4 @@ border-radius:2px;vertical-align:middle;margin-right:.3rem}
 2026-11-30: 5.6
 2026-11-20: 5.7</title></rect><rect class=hit x="697.7" y=24 width="16.6" height=206><title>2026-10
 2026-11-30: 5.8
-2026-11-20: ∅</title></rect></svg><p class=legend>As published on: <span class=lg><i class="sw v3"></i>2026-11-20</span> <span class=lg><i class="sw v4"></i>2026-11-30 (latest)</span></p><p class=muted>Each line is the series as published on that date; where lines split, values were revised. Dots mark revised points. Latest 40 periods; hover a period for every vintage's value.</p><h2>Revisions</h2><div class=wrap><table><tr><th>Detected<th>Period<th class=n>Old<th class=n>New<th class=n>Change<th>Flag</tr><tr><td>2026-11-30<td>2026-09<td class=n>5.7<td class=n>5.6<td class=n>−0.1<td>&amp; → –</tr></table></div><p class=muted style='margin-top:3rem'>Data: Eurostat (reuse policy, CC BY 4.0), INE Statistics Portugal (CC BY 4.0), Banco de Portugal (BPstat terms). Copied as published; not affiliated with the publishers. Archive and history: <a href='https://github.com/singledev-eu/stat-snapshot-data'>github.com/singledev-eu/stat-snapshot-data</a>. <a href='../index.html'>All series</a> · <a href='../feed.xml'>RSS</a></p></html>
+2026-11-20: ∅</title></rect></svg><p class=legend>As published on: <span class=lg><i class="sw v3"></i>2026-11-20</span> <span class=lg><i class="sw v4"></i>2026-11-30 (latest)</span></p><p class=muted>Each line is the series as published on that date; where lines split, values were revised. Dots mark revised points. Latest 40 periods; hover a period for every vintage's value.</p><h2>Revisions</h2><div class=flt><span class=muted>Show: </span><input type=checkbox checked id=f-ROUTINE_RECENT class=f-ROUTINE_RECENT><label for=f-ROUTINE_RECENT> routine update (1) </label><div class=wrap><table><tr><th>Detected<th>Period<th class=n>Old<th class=n>New<th class=n>Change<th>Flag<th>Class</tr><tr class='ROUTINE_RECENT'><td>2026-11-30<td>2026-09<td class=n>5.7<td class=n>5.6<td class=n>−0.1<td>&amp; → –<td><span class='bd bd-ROUTINE_RECENT'>routine update</span></tr></table></div></div><p class=muted style='margin-top:3rem'>Data: Eurostat (reuse policy, CC BY 4.0), INE Statistics Portugal (CC BY 4.0), Banco de Portugal (BPstat terms). Copied as published; not affiliated with the publishers. Archive and history: <a href='https://github.com/singledev-eu/stat-snapshot-data'>github.com/singledev-eu/stat-snapshot-data</a>. <a href='../index.html'>All series</a> · <a href='../feed.xml'>RSS</a></p></html>
