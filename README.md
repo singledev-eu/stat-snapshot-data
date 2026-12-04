@@ -27,3 +27,18 @@ The data belongs to its publishers. This repo republishes it unchanged, with att
 
 Stat snapshot is not affiliated with or endorsed by any of these institutions. Values are
 copied as published; any errors in processing are ours, not theirs.
+
+<!-- digests -->
+## Daily digests: how to verify
+`digests/YYYY-MM-DD.txt` lists every check made that night, failed ones included, with the SHA-256 of what the source
+sent. A digest never changes. A second run on the same day gets its own file, `YYYY-MM-DD-addendum-1.txt`.
+
+1. **Chain.** Each file has a line `prev:` with the SHA-256 of the file before it (`sha256sum digests/<file>.txt`). The first
+   file has zeros there. Changing or removing an old file breaks every later `prev:` line.
+2. **Time.** `<file>.txt.ots` is an [OpenTimestamps](https://opentimestamps.org) proof that the file existed at that time,
+   anchored in the Bitcoin blockchain. Drop both files on opentimestamps.org, or run
+   `pip install opentimestamps-client && ots verify <file>.txt.ots` (a full check needs a Bitcoin node).
+   A new proof is "pending" for some hours and is completed on a later night.
+3. **Content.** The hash after the HTTP status in a `fetch` line is the SHA-256 of the raw response. The responses that
+   were stored are listed in `data/<series>.payloads.csv`; `n` at the end of a line means the content that counts
+   did not change, so no new copy was kept.
