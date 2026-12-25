@@ -1,0 +1,599 @@
+{
+ "about": "The archive sees only what a source showed while the archive was running. The first version of each period is the value on the day of the first fetch (\"archived since\"), not the value as first published. Earlier revisions are not visible. \"No revision\" holds only for the days that were checked. Each series page lists the days without a good check. A series marked \"frozen since\" gets no new values until a person has checked an answer that looked broken.",
+ "site": "https://stats.singledev.eu/",
+ "encoding": "UTF-8, comma-separated, one header line, times in UTC",
+ "all_history_complete_until": "2026-12-21T00:00:00Z",
+ "frequencies": {
+  "M": "monthly",
+  "Q": "quarterly",
+  "S": "half-yearly",
+  "A": "annual",
+  "W": "weekly"
+ },
+ "files": [
+  {
+   "name": "history",
+   "path": "data/<series>.csv",
+   "description": "Full version history of one series: one row per version of a value. Updated every night.",
+   "columns": [
+    {
+     "name": "period",
+     "type": "text",
+     "description": "The period the value is about, not when it was published: 2025 (year), 2025-S1 (half-year), 2025-Q3 (quarter), 2025-03 (month) or 2025-03-17 (the price date of a weekly series)."
+    },
+    {
+     "name": "geo",
+     "type": "text",
+     "description": "Region code as the source uses it. Empty if the series covers one area only. In the Weekly Oil Bulletin series it is the fuel and the tax kind, e.g. diesel:with_tax."
+    },
+    {
+     "name": "value",
+     "type": "decimal",
+     "description": "The value as the source published it, in the unit of the series, with a decimal point. Zeros at the end are dropped (5.20 is written 5.2). Empty: the source shows no value for this period (any more)."
+    },
+    {
+     "name": "status",
+     "type": "text",
+     "description": "The source's own flag for the value, copied as it is. Empty: no flag. Eurostat: p provisional, e estimated, b break in the series, u low reliability, d definition differs (letters can be combined). INE: & provisional. The source's documentation explains the others."
+    },
+    {
+     "name": "valid_from",
+     "type": "timestamp",
+     "description": "When this archive first saw this value (UTC time, YYYY-MM-DDThh:mm:ssZ). The source published it at some time between the check before and this one. For the first version of a period that was already published when the archive started, it is only the date of the first fetch."
+    },
+    {
+     "name": "valid_to",
+     "type": "timestamp",
+     "description": "When the archive first saw another value or flag in its place (UTC time, YYYY-MM-DDThh:mm:ssZ). Empty: still current."
+    },
+    {
+     "name": "revision_class",
+     "type": "text",
+     "description": "How large the change to this version was. FLAG_ONLY: flag only; ROUTINE_RECENT: routine update; HISTORICAL_SA: old period, usual size; SIGNIFICANT: significant. Empty: the first version of the period, or part of a methodology change. An interpretation of this archive, not of the source."
+    },
+    {
+     "name": "cause",
+     "type": "text",
+     "description": "Only for changes of adjusted series: source_revision: source data revision; seasonal_reestimation: seasonal re-estimation; unknown: cause unknown. Found by comparing with the unadjusted series. An interpretation of this archive, not of the source."
+    }
+   ]
+  },
+  {
+   "name": "all_history",
+   "path": "data/all-history.csv.gz",
+   "description": "The version history of all series in one gzip-compressed CSV, as it stood at the start of the week (Monday 00:00 UTC). Updated once a week; for the days since then, use the file of the series.",
+   "columns": [
+    {
+     "name": "series_id",
+     "type": "text",
+     "description": "Id of the series, e.g. eurostat:une_rt_m:PT:SA."
+    },
+    {
+     "name": "period",
+     "type": "text",
+     "description": "The period the value is about, not when it was published: 2025 (year), 2025-S1 (half-year), 2025-Q3 (quarter), 2025-03 (month) or 2025-03-17 (the price date of a weekly series)."
+    },
+    {
+     "name": "geo",
+     "type": "text",
+     "description": "Region code as the source uses it. Empty if the series covers one area only. In the Weekly Oil Bulletin series it is the fuel and the tax kind, e.g. diesel:with_tax."
+    },
+    {
+     "name": "value",
+     "type": "decimal",
+     "description": "The value as the source published it, in the unit of the series, with a decimal point. Zeros at the end are dropped (5.20 is written 5.2). Empty: the source shows no value for this period (any more)."
+    },
+    {
+     "name": "status",
+     "type": "text",
+     "description": "The source's own flag for the value, copied as it is. Empty: no flag. Eurostat: p provisional, e estimated, b break in the series, u low reliability, d definition differs (letters can be combined). INE: & provisional. The source's documentation explains the others."
+    },
+    {
+     "name": "valid_from",
+     "type": "timestamp",
+     "description": "When this archive first saw this value (UTC time, YYYY-MM-DDThh:mm:ssZ). The source published it at some time between the check before and this one. For the first version of a period that was already published when the archive started, it is only the date of the first fetch."
+    },
+    {
+     "name": "valid_to",
+     "type": "timestamp",
+     "description": "When the archive first saw another value or flag in its place (UTC time, YYYY-MM-DDThh:mm:ssZ). Empty: still current."
+    },
+    {
+     "name": "revision_class",
+     "type": "text",
+     "description": "How large the change to this version was. FLAG_ONLY: flag only; ROUTINE_RECENT: routine update; HISTORICAL_SA: old period, usual size; SIGNIFICANT: significant. Empty: the first version of the period, or part of a methodology change. An interpretation of this archive, not of the source."
+    },
+    {
+     "name": "cause",
+     "type": "text",
+     "description": "Only for changes of adjusted series: source_revision: source data revision; seasonal_reestimation: seasonal re-estimation; unknown: cause unknown. Found by comparing with the unadjusted series. An interpretation of this archive, not of the source."
+    }
+   ]
+  },
+  {
+   "name": "as_of",
+   "path": "data/<series>/as-of/<YYYY-MM-DD>.csv",
+   "description": "One series as it stood at the end of that UTC day. There is a file for every day on which a value changed; data/<series>/as-of/ lists them.",
+   "columns": [
+    {
+     "name": "period",
+     "type": "text",
+     "description": "The period the value is about, not when it was published: 2025 (year), 2025-S1 (half-year), 2025-Q3 (quarter), 2025-03 (month) or 2025-03-17 (the price date of a weekly series)."
+    },
+    {
+     "name": "geo",
+     "type": "text",
+     "description": "Region code as the source uses it. Empty if the series covers one area only. In the Weekly Oil Bulletin series it is the fuel and the tax kind, e.g. diesel:with_tax."
+    },
+    {
+     "name": "value",
+     "type": "decimal",
+     "description": "The value as the source published it, in the unit of the series, with a decimal point. Zeros at the end are dropped (5.20 is written 5.2). Empty: the source shows no value for this period (any more)."
+    },
+    {
+     "name": "status",
+     "type": "text",
+     "description": "The source's own flag for the value, copied as it is. Empty: no flag. Eurostat: p provisional, e estimated, b break in the series, u low reliability, d definition differs (letters can be combined). INE: & provisional. The source's documentation explains the others."
+    }
+   ]
+  },
+  {
+   "name": "payloads",
+   "path": "data/<series>.payloads.csv",
+   "description": "Fingerprints of the stored raw answers of the source, one row per stored answer. An answer is stored when its content differs from the one before.",
+   "columns": [
+    {
+     "name": "fetched_at",
+     "type": "timestamp",
+     "description": "When the answer was received (UTC time, YYYY-MM-DDThh:mm:ssZ)."
+    },
+    {
+     "name": "sha256_raw",
+     "type": "text",
+     "description": "SHA-256 of the answer exactly as received."
+    },
+    {
+     "name": "sha256_dedup",
+     "type": "text",
+     "description": "SHA-256 of the part that is compared to see whether something changed. It differs from sha256_raw if the source puts changing details, such as the time of the export, into every answer."
+    },
+    {
+     "name": "bytes_raw",
+     "type": "integer",
+     "description": "Size of the answer in bytes, uncompressed."
+    },
+    {
+     "name": "source_updated",
+     "type": "text",
+     "description": "The time of the last update according to the source, in the source's own format. Empty: not given."
+    }
+   ]
+  }
+ ],
+ "sources": {
+  "bportugal": {
+   "publisher": "Banco de Portugal (BPstat)",
+   "licence": "BPstat terms of use",
+   "licence_url": null,
+   "terms_url": "https://bpstat.bportugal.pt/",
+   "attribution": "Source: Banco de Portugal (BPstat)",
+   "note": "No open licence is claimed here. Check the publisher's terms before you republish the data."
+  },
+  "eurostat": {
+   "publisher": "Eurostat",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "terms_url": "https://ec.europa.eu/eurostat/help/copyright-notice",
+   "attribution": "Source: Eurostat, [dataset code or DOI], [access date]",
+   "note": "Say so if you changed the data. Eurostat lists some exceptions."
+  },
+  "ine": {
+   "publisher": "Instituto Nacional de Estatística, Statistics Portugal (INE)",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "terms_url": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_pufs_termos&contexto=up&xlang=en",
+   "attribution": "Source: Instituto Nacional de Estatística – Portugal (Statistics Portugal), [indicator], [reference period]",
+   "note": "Say so if you changed the data."
+  },
+  "oilbulletin": {
+   "publisher": "European Commission, Weekly Oil Bulletin",
+   "licence": "CC BY 4.0",
+   "licence_url": "https://creativecommons.org/licenses/by/4.0/",
+   "terms_url": "https://commission.europa.eu/legal-notice_en",
+   "attribution": "Source: European Commission, Weekly Oil Bulletin, [price date]",
+   "note": "Say so if you changed the data."
+  }
+ },
+ "series": [
+  {
+   "id": "bportugal:12533714",
+   "title": "Interest rate (APRC) on new housing loans to households, Portugal (BdP)",
+   "source": "bportugal",
+   "unit": "%",
+   "frequency": "M",
+   "archived_since": "2026-11-20",
+   "source_page": "https://bpstat.bportugal.pt/serie/12533714",
+   "page": "https://stats.singledev.eu/series/bportugal-12533714.html",
+   "history": "https://stats.singledev.eu/data/bportugal-12533714.csv",
+   "payloads": "https://stats.singledev.eu/data/bportugal-12533714.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/bportugal-12533714/as-of/"
+  },
+  {
+   "id": "eurostat:earn_mw_cur:PT:EUR",
+   "title": "Minimum wage per month, Portugal, as Eurostat counts it (Eurostat)",
+   "source": "eurostat",
+   "unit": "EUR per month",
+   "frequency": "S",
+   "archived_since": "2026-12-04",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/earn_mw_cur/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-earn_mw_cur-PT-EUR.html",
+   "history": "https://stats.singledev.eu/data/eurostat-earn_mw_cur-PT-EUR.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-earn_mw_cur-PT-EUR.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-earn_mw_cur-PT-EUR/as-of/"
+  },
+  {
+   "id": "eurostat:gov_10dd_edpt1:PT:B9:S13:PC_GDP",
+   "title": "General government deficit (-) / surplus (+), % of GDP, Portugal (Eurostat EDP)",
+   "source": "eurostat",
+   "unit": "% of GDP",
+   "frequency": "A",
+   "archived_since": "2026-11-25",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-gov_10dd_edpt1-PT-B9-S13-PC_GDP.html",
+   "history": "https://stats.singledev.eu/data/eurostat-gov_10dd_edpt1-PT-B9-S13-PC_GDP.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-gov_10dd_edpt1-PT-B9-S13-PC_GDP.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-gov_10dd_edpt1-PT-B9-S13-PC_GDP/as-of/"
+  },
+  {
+   "id": "eurostat:gov_10dd_edpt1:PT:GD:S13:PC_GDP",
+   "title": "General government gross debt, % of GDP, Portugal (Eurostat EDP)",
+   "source": "eurostat",
+   "unit": "% of GDP",
+   "frequency": "A",
+   "archived_since": "2026-11-25",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/gov_10dd_edpt1/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-gov_10dd_edpt1-PT-GD-S13-PC_GDP.html",
+   "history": "https://stats.singledev.eu/data/eurostat-gov_10dd_edpt1-PT-GD-S13-PC_GDP.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-gov_10dd_edpt1-PT-GD-S13-PC_GDP.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-gov_10dd_edpt1-PT-GD-S13-PC_GDP/as-of/"
+  },
+  {
+   "id": "eurostat:gov_10q_ggdebt:PT:GD:S13:PC_GDP",
+   "title": "General government gross debt, quarterly, % of GDP, Portugal (Eurostat)",
+   "source": "eurostat",
+   "unit": "% of GDP",
+   "frequency": "Q",
+   "archived_since": "2026-11-25",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/gov_10q_ggdebt/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-gov_10q_ggdebt-PT-GD-S13-PC_GDP.html",
+   "history": "https://stats.singledev.eu/data/eurostat-gov_10q_ggdebt-PT-GD-S13-PC_GDP.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-gov_10q_ggdebt-PT-GD-S13-PC_GDP.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-gov_10q_ggdebt-PT-GD-S13-PC_GDP/as-of/"
+  },
+  {
+   "id": "eurostat:lc_lci_r2_q:PT:B-N:I20:NSA",
+   "title": "Labour cost index, business economy, 2020=100, unadjusted, Portugal (Eurostat)",
+   "source": "eurostat",
+   "unit": "index 2020=100",
+   "frequency": "Q",
+   "archived_since": "2026-12-18",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/lc_lci_r2_q/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-lc_lci_r2_q-PT-B-N-I20-NSA.html",
+   "history": "https://stats.singledev.eu/data/eurostat-lc_lci_r2_q-PT-B-N-I20-NSA.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-lc_lci_r2_q-PT-B-N-I20-NSA.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-lc_lci_r2_q-PT-B-N-I20-NSA/as-of/"
+  },
+  {
+   "id": "eurostat:lc_lci_r2_q:PT:B-N:I20:SCA",
+   "title": "Labour cost index, business economy, 2020=100, SCA, Portugal (Eurostat)",
+   "source": "eurostat",
+   "unit": "index 2020=100",
+   "frequency": "Q",
+   "archived_since": "2026-12-04",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/lc_lci_r2_q/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-lc_lci_r2_q-PT-B-N-I20-SCA.html",
+   "history": "https://stats.singledev.eu/data/eurostat-lc_lci_r2_q-PT-B-N-I20-SCA.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-lc_lci_r2_q-PT-B-N-I20-SCA.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-lc_lci_r2_q-PT-B-N-I20-SCA/as-of/"
+  },
+  {
+   "id": "eurostat:lfst_r_lfu3rt:PT-NUTS2:Y15-74",
+   "title": "Unemployment rate 15-74, annual, by NUTS 2 region, Portugal (Eurostat)",
+   "source": "eurostat",
+   "unit": "% of labour force",
+   "frequency": "A",
+   "archived_since": "2026-11-25",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/lfst_r_lfu3rt/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-lfst_r_lfu3rt-PT-NUTS2-Y15-74.html",
+   "history": "https://stats.singledev.eu/data/eurostat-lfst_r_lfu3rt-PT-NUTS2-Y15-74.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-lfst_r_lfu3rt-PT-NUTS2-Y15-74.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-lfst_r_lfu3rt-PT-NUTS2-Y15-74/as-of/"
+  },
+  {
+   "id": "eurostat:namq_10_gdp:PT:B1GQ:CLV_PCH_PRE:SCA",
+   "title": "GDP, quarter-on-quarter growth, volume, SCA, Portugal (Eurostat)",
+   "source": "eurostat",
+   "unit": "% change on previous quarter",
+   "frequency": "Q",
+   "archived_since": "2026-11-25",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-namq_10_gdp-PT-B1GQ-CLV_PCH_PRE-SCA.html",
+   "history": "https://stats.singledev.eu/data/eurostat-namq_10_gdp-PT-B1GQ-CLV_PCH_PRE-SCA.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-namq_10_gdp-PT-B1GQ-CLV_PCH_PRE-SCA.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-namq_10_gdp-PT-B1GQ-CLV_PCH_PRE-SCA/as-of/"
+  },
+  {
+   "id": "eurostat:namq_10_gdp:PT:B1GQ:CLV_PCH_SM:NSA",
+   "title": "GDP, year-on-year growth, volume, unadjusted, Portugal (Eurostat)",
+   "source": "eurostat",
+   "unit": "% change on same quarter of previous year",
+   "frequency": "Q",
+   "archived_since": "2026-12-18",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-namq_10_gdp-PT-B1GQ-CLV_PCH_SM-NSA.html",
+   "history": "https://stats.singledev.eu/data/eurostat-namq_10_gdp-PT-B1GQ-CLV_PCH_SM-NSA.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-namq_10_gdp-PT-B1GQ-CLV_PCH_SM-NSA.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-namq_10_gdp-PT-B1GQ-CLV_PCH_SM-NSA/as-of/"
+  },
+  {
+   "id": "eurostat:namq_10_gdp:PT:B1GQ:CLV_PCH_SM:SCA",
+   "title": "GDP, year-on-year growth, volume, SCA, Portugal (Eurostat)",
+   "source": "eurostat",
+   "unit": "% change on same quarter of previous year",
+   "frequency": "Q",
+   "archived_since": "2026-11-25",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/namq_10_gdp/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-namq_10_gdp-PT-B1GQ-CLV_PCH_SM-SCA.html",
+   "history": "https://stats.singledev.eu/data/eurostat-namq_10_gdp-PT-B1GQ-CLV_PCH_SM-SCA.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-namq_10_gdp-PT-B1GQ-CLV_PCH_SM-SCA.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-namq_10_gdp-PT-B1GQ-CLV_PCH_SM-SCA/as-of/"
+  },
+  {
+   "id": "eurostat:nrg_pc_202:PT:GJ20-199:I_TAX",
+   "title": "Gas price for households, all taxes included, band D2 20-199 GJ, Portugal (Eurostat)",
+   "source": "eurostat",
+   "unit": "EUR per kWh",
+   "frequency": "S",
+   "archived_since": "2026-12-04",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-nrg_pc_202-PT-GJ20-199-I_TAX.html",
+   "history": "https://stats.singledev.eu/data/eurostat-nrg_pc_202-PT-GJ20-199-I_TAX.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-nrg_pc_202-PT-GJ20-199-I_TAX.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-nrg_pc_202-PT-GJ20-199-I_TAX/as-of/"
+  },
+  {
+   "id": "eurostat:nrg_pc_202:PT:GJ20-199:X_TAX",
+   "title": "Gas price for households, without taxes, band D2 20-199 GJ, Portugal (Eurostat)",
+   "source": "eurostat",
+   "unit": "EUR per kWh",
+   "frequency": "S",
+   "archived_since": "2026-12-04",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_202/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-nrg_pc_202-PT-GJ20-199-X_TAX.html",
+   "history": "https://stats.singledev.eu/data/eurostat-nrg_pc_202-PT-GJ20-199-X_TAX.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-nrg_pc_202-PT-GJ20-199-X_TAX.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-nrg_pc_202-PT-GJ20-199-X_TAX/as-of/"
+  },
+  {
+   "id": "eurostat:nrg_pc_204:PT:KWH2500-4999:I_TAX",
+   "title": "Electricity price for households, all taxes included, band DC 2500-4999 kWh, Portugal (Eurostat)",
+   "source": "eurostat",
+   "unit": "EUR per kWh",
+   "frequency": "S",
+   "archived_since": "2026-12-04",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-nrg_pc_204-PT-KWH2500-4999-I_TAX.html",
+   "history": "https://stats.singledev.eu/data/eurostat-nrg_pc_204-PT-KWH2500-4999-I_TAX.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-nrg_pc_204-PT-KWH2500-4999-I_TAX.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-nrg_pc_204-PT-KWH2500-4999-I_TAX/as-of/"
+  },
+  {
+   "id": "eurostat:nrg_pc_204:PT:KWH2500-4999:X_TAX",
+   "title": "Electricity price for households, without taxes, band DC 2500-4999 kWh, Portugal (Eurostat)",
+   "source": "eurostat",
+   "unit": "EUR per kWh",
+   "frequency": "S",
+   "archived_since": "2026-12-04",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/nrg_pc_204/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-nrg_pc_204-PT-KWH2500-4999-X_TAX.html",
+   "history": "https://stats.singledev.eu/data/eurostat-nrg_pc_204-PT-KWH2500-4999-X_TAX.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-nrg_pc_204-PT-KWH2500-4999-X_TAX.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-nrg_pc_204-PT-KWH2500-4999-X_TAX/as-of/"
+  },
+  {
+   "id": "eurostat:prc_hicp_minr:PT:TOTAL:RCH_A",
+   "title": "HICP annual rate of change, Portugal, all items (Eurostat)",
+   "source": "eurostat",
+   "unit": "%",
+   "frequency": "M",
+   "archived_since": "2026-11-20",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-prc_hicp_minr-PT-TOTAL-RCH_A.html",
+   "history": "https://stats.singledev.eu/data/eurostat-prc_hicp_minr-PT-TOTAL-RCH_A.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-prc_hicp_minr-PT-TOTAL-RCH_A.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-prc_hicp_minr-PT-TOTAL-RCH_A/as-of/"
+  },
+  {
+   "id": "eurostat:prc_hpi_q:PT:TOTAL:I15_Q",
+   "title": "House price index, Portugal, total, 2015=100 (Eurostat)",
+   "source": "eurostat",
+   "unit": "index 2015=100",
+   "frequency": "Q",
+   "archived_since": "2026-11-20",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-prc_hpi_q-PT-TOTAL-I15_Q.html",
+   "history": "https://stats.singledev.eu/data/eurostat-prc_hpi_q-PT-TOTAL-I15_Q.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-prc_hpi_q-PT-TOTAL-I15_Q.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-prc_hpi_q-PT-TOTAL-I15_Q/as-of/"
+  },
+  {
+   "id": "eurostat:prc_hpi_q:PT:TOTAL:I25_Q",
+   "title": "House price index, Portugal, total, 2025=100 (Eurostat)",
+   "source": "eurostat",
+   "unit": "index 2025=100",
+   "frequency": "Q",
+   "archived_since": "2026-11-25",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/prc_hpi_q/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-prc_hpi_q-PT-TOTAL-I25_Q.html",
+   "history": "https://stats.singledev.eu/data/eurostat-prc_hpi_q-PT-TOTAL-I25_Q.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-prc_hpi_q-PT-TOTAL-I25_Q.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-prc_hpi_q-PT-TOTAL-I25_Q/as-of/"
+  },
+  {
+   "id": "eurostat:une_rt_m:PT:NSA",
+   "title": "Unemployment rate, Portugal, unadjusted (Eurostat)",
+   "source": "eurostat",
+   "unit": "% of labour force",
+   "frequency": "M",
+   "archived_since": "2026-12-18",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-une_rt_m-PT-NSA.html",
+   "history": "https://stats.singledev.eu/data/eurostat-une_rt_m-PT-NSA.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-une_rt_m-PT-NSA.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-une_rt_m-PT-NSA/as-of/"
+  },
+  {
+   "id": "eurostat:une_rt_m:PT:SA",
+   "title": "Unemployment rate, Portugal, seasonally adjusted (Eurostat)",
+   "source": "eurostat",
+   "unit": "% of labour force",
+   "frequency": "M",
+   "archived_since": "2026-11-20",
+   "source_page": "https://ec.europa.eu/eurostat/databrowser/view/une_rt_m/default/table",
+   "page": "https://stats.singledev.eu/series/eurostat-une_rt_m-PT-SA.html",
+   "history": "https://stats.singledev.eu/data/eurostat-une_rt_m-PT-SA.csv",
+   "payloads": "https://stats.singledev.eu/data/eurostat-une_rt_m-PT-SA.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/eurostat-une_rt_m-PT-SA/as-of/"
+  },
+  {
+   "id": "ine:0007976:PT:T",
+   "title": "Unemployment rate 16-74, Portugal, monthly estimate (INE)",
+   "source": "ine",
+   "unit": "%",
+   "frequency": "M",
+   "archived_since": "2026-11-20",
+   "source_page": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_indicadores&contecto=pi&indOcorrCod=0007976",
+   "page": "https://stats.singledev.eu/series/ine-0007976-PT-T.html",
+   "history": "https://stats.singledev.eu/data/ine-0007976-PT-T.csv",
+   "payloads": "https://stats.singledev.eu/data/ine-0007976-PT-T.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/ine-0007976-PT-T/as-of/"
+  },
+  {
+   "id": "ine:0011130:PT:T:T:TOT",
+   "title": "Average gross monthly pay per worker, Portugal (INE)",
+   "source": "ine",
+   "unit": "EUR per month",
+   "frequency": "M",
+   "archived_since": "2026-12-04",
+   "source_page": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_indicadores&contecto=pi&indOcorrCod=0011130",
+   "page": "https://stats.singledev.eu/series/ine-0011130-PT-T-T-TOT.html",
+   "history": "https://stats.singledev.eu/data/ine-0011130-PT-T-T-TOT.csv",
+   "payloads": "https://stats.singledev.eu/data/ine-0011130-PT-T-T-TOT.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/ine-0011130-PT-T-T-TOT/as-of/"
+  },
+  {
+   "id": "ine:0012136:nuts2:T",
+   "title": "Unemployment rate, quarterly, by NUTS II region, LFS series 2021 (INE)",
+   "source": "ine",
+   "unit": "%",
+   "frequency": "Q",
+   "archived_since": "2026-11-25",
+   "source_page": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_indicadores&contecto=pi&indOcorrCod=0012136",
+   "page": "https://stats.singledev.eu/series/ine-0012136-nuts2-T.html",
+   "history": "https://stats.singledev.eu/data/ine-0012136-nuts2-T.csv",
+   "payloads": "https://stats.singledev.eu/data/ine-0012136-nuts2-T.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/ine-0012136-nuts2-T/as-of/"
+  },
+  {
+   "id": "ine:0012234:mun:H1",
+   "title": "Median value of dwelling sales, €/m², last 12 months, quarterly, by municipality and NUTS region (INE)",
+   "source": "ine",
+   "unit": "€/m²",
+   "frequency": "Q",
+   "archived_since": "2026-11-25",
+   "source_page": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_indicadores&contecto=pi&indOcorrCod=0012234",
+   "page": "https://stats.singledev.eu/series/ine-0012234-mun-H1.html",
+   "history": "https://stats.singledev.eu/data/ine-0012234-mun-H1.csv",
+   "payloads": "https://stats.singledev.eu/data/ine-0012234-mun-H1.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/ine-0012234-mun-H1/as-of/"
+  },
+  {
+   "id": "ine:0012255:mun:H1",
+   "title": "Median value of dwelling sales, €/m², annual, by municipality and NUTS region (INE)",
+   "source": "ine",
+   "unit": "€/m²",
+   "frequency": "A",
+   "archived_since": "2026-11-25",
+   "source_page": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_indicadores&contecto=pi&indOcorrCod=0012255",
+   "page": "https://stats.singledev.eu/series/ine-0012255-mun-H1.html",
+   "history": "https://stats.singledev.eu/data/ine-0012255-mun-H1.csv",
+   "payloads": "https://stats.singledev.eu/data/ine-0012255-mun-H1.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/ine-0012255-mun-H1/as-of/"
+  },
+  {
+   "id": "ine:0012909:mun",
+   "title": "Ageing index (65+ per 100 aged 0-14), by municipality (INE)",
+   "source": "ine",
+   "unit": "ratio ×100",
+   "frequency": "A",
+   "archived_since": "2026-11-25",
+   "source_page": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_indicadores&contecto=pi&indOcorrCod=0012909",
+   "page": "https://stats.singledev.eu/series/ine-0012909-mun.html",
+   "history": "https://stats.singledev.eu/data/ine-0012909-mun.csv",
+   "payloads": "https://stats.singledev.eu/data/ine-0012909-mun.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/ine-0012909-mun/as-of/"
+  },
+  {
+   "id": "ine:0012917:mun:T:T",
+   "title": "Resident population on 31 December, annual estimates, by municipality (INE)",
+   "source": "ine",
+   "unit": "persons",
+   "frequency": "A",
+   "archived_since": "2026-11-25",
+   "source_page": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_indicadores&contecto=pi&indOcorrCod=0012917",
+   "page": "https://stats.singledev.eu/series/ine-0012917-mun-T-T.html",
+   "history": "https://stats.singledev.eu/data/ine-0012917-mun-T-T.csv",
+   "payloads": "https://stats.singledev.eu/data/ine-0012917-mun-T-T.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/ine-0012917-mun-T-T/as-of/"
+  },
+  {
+   "id": "ine:0013431:PT",
+   "title": "GDP, year-on-year growth, chain-linked volume, base 2021, Portugal (INE)",
+   "source": "ine",
+   "unit": "%",
+   "frequency": "Q",
+   "archived_since": "2026-11-25",
+   "source_page": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_indicadores&contecto=pi&indOcorrCod=0013431",
+   "page": "https://stats.singledev.eu/series/ine-0013431-PT.html",
+   "history": "https://stats.singledev.eu/data/ine-0013431-PT.csv",
+   "payloads": "https://stats.singledev.eu/data/ine-0013431-PT.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/ine-0013431-PT/as-of/"
+  },
+  {
+   "id": "ine:0014648:PT:T",
+   "title": "CPI year-on-year rate, Portugal, total, base 2025 (INE)",
+   "source": "ine",
+   "unit": "%",
+   "frequency": "M",
+   "archived_since": "2026-11-20",
+   "source_page": "https://www.ine.pt/xportal/xmain?xpid=INE&xpgid=ine_indicadores&contecto=pi&indOcorrCod=0014648",
+   "page": "https://stats.singledev.eu/series/ine-0014648-PT-T.html",
+   "history": "https://stats.singledev.eu/data/ine-0014648-PT-T.csv",
+   "payloads": "https://stats.singledev.eu/data/ine-0014648-PT-T.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/ine-0014648-PT-T/as-of/"
+  },
+  {
+   "id": "oilbulletin:PT",
+   "title": "Fuel prices per week, Portugal, with and without taxes (EU Weekly Oil Bulletin)",
+   "source": "oilbulletin",
+   "unit": "EUR per 1000 l",
+   "frequency": "W",
+   "archived_since": "2026-12-04",
+   "source_page": "https://energy.ec.europa.eu/data-and-analysis/weekly-oil-bulletin_en",
+   "page": "https://stats.singledev.eu/series/oilbulletin-PT.html",
+   "history": "https://stats.singledev.eu/data/oilbulletin-PT.csv",
+   "payloads": "https://stats.singledev.eu/data/oilbulletin-PT.payloads.csv",
+   "as_of": "https://stats.singledev.eu/data/oilbulletin-PT/as-of/"
+  }
+ ]
+}
