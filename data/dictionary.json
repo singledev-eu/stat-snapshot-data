@@ -2,7 +2,7 @@
  "about": "The archive sees only what a source showed while the archive was running. The first version of each period is the value on the day of the first fetch (\"archived since\"), not the value as first published. Earlier revisions are not visible. \"No revision\" holds only for the days that were checked. Each series page lists the days without a good check. A series marked \"frozen since\" gets no new values until a person has checked an answer that looked broken.",
  "site": "https://stats.singledev.eu/",
  "encoding": "UTF-8, comma-separated, one header line, times in UTC",
- "all_history_complete_until": "2026-12-21T00:00:00Z",
+ "all_history_complete_until": "2026-12-28T00:00:00Z",
  "frequencies": {
   "M": "monthly",
   "Q": "quarterly",
